@@ -13,10 +13,15 @@
 
 export PX4_GZ_MODELS=@PX4_SOURCE_DIR@/Tools/simulation/gz/models
 export PX4_GZ_WORLDS=@PX4_SOURCE_DIR@/Tools/simulation/gz/worlds
+# Custom models/worlds vendored OUTSIDE the PX4 tree (e.g. the tariq-intercept
+# repo). Honor pre-set env so the launcher can point these at the repo; the
+# defaults below are harmless if unused.
+export PX4_GZ_MODELS_CUSTOM=${PX4_GZ_MODELS_CUSTOM:-@PX4_SOURCE_DIR@/Tools/simulation/gz_custom/models}
+export PX4_GZ_WORLDS_CUSTOM=${PX4_GZ_WORLDS_CUSTOM:-@PX4_SOURCE_DIR@/Tools/simulation/gz_custom/worlds}
 export PX4_GZ_PLUGINS=@PX4_BINARY_DIR@/src/modules/simulation/gz_plugins
 export PX4_GZ_SERVER_CONFIG=@PX4_SOURCE_DIR@/src/modules/simulation/gz_bridge/server.config
 
-export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$PX4_GZ_MODELS:$PX4_GZ_WORLDS
+export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:$PX4_GZ_MODELS:$PX4_GZ_WORLDS:$PX4_GZ_MODELS_CUSTOM:$PX4_GZ_WORLDS_CUSTOM
 export GZ_SIM_SYSTEM_PLUGIN_PATH=$GZ_SIM_SYSTEM_PLUGIN_PATH:$PX4_GZ_PLUGINS
 export GZ_SIM_SERVER_CONFIG_PATH=$PX4_GZ_SERVER_CONFIG
 

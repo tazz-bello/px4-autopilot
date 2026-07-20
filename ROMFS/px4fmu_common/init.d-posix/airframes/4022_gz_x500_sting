@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# @name Gazebo x500 Sting interceptor
+#
+# @type Quadrotor
+#
+
+PX4_GZ_WORLD=${PX4_GZ_WORLD:=tariq_desert}
+PX4_SIM_MODEL=${PX4_SIM_MODEL:=x500_sting}
+
+. ${R}etc/init.d-posix/airframes/4001_gz_x500
+
+# High-speed interceptor envelope (~300 km/h goal). Raise the multicopter
+# velocity / tilt / acceleration limits well above x500 defaults and give the
+# controller more thrust headroom so it can hold the tilt needed for high
+# horizontal speed. Actual top speed is thrust-limited by the SITL motor model;
+# measured and tuned against the SITL run.
+param set-default MPC_XY_VEL_MAX 90
+param set-default MPC_XY_CRUISE 85
+param set-default MPC_VEL_MANUAL 90
+param set-default MPC_TILTMAX_AIR 75
+param set-default MPC_MAN_TILT_MAX 75
+param set-default MPC_ACC_HOR_MAX 40
+param set-default MPC_ACC_HOR 30
+param set-default MPC_JERK_MAX 60
+param set-default MPC_Z_VEL_MAX_UP 8
+param set-default MPC_Z_VEL_MAX_DN 6
+param set-default MPC_THR_HOVER 0.38
